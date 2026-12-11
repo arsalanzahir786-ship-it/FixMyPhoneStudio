@@ -1,0 +1,1459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>FixMyPhone Studio</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f7fb;
+            color: #18243a;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: white;
+            padding: 18px 5%;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+            border-bottom: 1px solid #e1e7ef;
+        }
+
+        nav strong {
+            margin-right: auto;
+            font-size: 23px;
+        }
+
+        nav a {
+            color: #34435b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #6551d9;
+        }
+
+        main {
+            max-width: 1180px;
+            margin: auto;
+            padding: 30px 20px;
+        }
+
+        button, .btn {
+            display: inline-block;
+            background: #6551d9;
+            color: white;
+            padding: 13px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        button:hover, .btn:hover {
+            background: #5140bd;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .secondary {
+            background: #e9e5ff;
+            color: #4934bd;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e1e7ef;
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 24px #18243a08;
+        }
+
+        .auth {
+            max-width: 460px;
+            margin: 50px auto;
+        }
+
+        .hero {
+            background: #15213a;
+            color: white;
+            padding: 60px 35px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 60px);
+            margin: 15px 0;
+        }
+
+        .eyebrow {
+            color: #8d80ff;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border: 1px solid #cbd4e2;
+            border-radius: 9px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .muted, small {
+            color: #65728a;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #eef1f8;
+            padding: 16px;
+            border-radius: 10px;
+            font: 14px/1.6 Arial, sans-serif;
+        }
+
+        pre:empty {
+            display: none;
+        }
+
+        .chat-header {
+            background: #15213a;
+            color: white;
+            padding: 20px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .chat-header h3 {
+            margin: 0 0 8px;
+        }
+
+        .online {
+            color: #86efac;
+            font-size: 13px;
+        }
+
+        .chatlog {
+            height: 430px;
+            overflow-y: auto;
+            background: #f5f7fb;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .bubble {
+            background: white;
+            border: 1px solid #e1e7ef;
+            padding: 14px 18px;
+            border-radius: 15px;
+            max-width: 85%;
+            align-self: flex-start;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .customer {
+            background: #6551d9;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chatbar {
+            display: flex;
+            gap: 10px;
+            padding: 15px;
+            border: 1px solid #e1e7ef;
+            border-radius: 0 0 15px 15px;
+        }
+
+        .chatbar input {
+            margin: 0;
+            min-width: 0;
+        }
+
+        .quick-questions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 12px 0;
+        }
+
+        .quick-questions button {
+            background: #eef0ff;
+            color: #4934bd;
+            font-size: 12px;
+            border: 1px solid #dedaff;
+        }
+
+        #preview {
+            max-width: 180px;
+            max-height: 160px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+
+        #assistant, #tracking, #services {
+            scroll-margin-top: 110px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #65728a;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav>
+
+    <strong>
+        FixMyPhone
+        <span style="color:#6551d9">Studio</span>
+    </strong>
+
+    <a data-private hidden href="#home">Home</a>
+
+    <a data-private hidden href="#services">Services</a>
+
+    <a data-private hidden href="#diagnosis">Repair Assistant</a>
+
+    <a data-private hidden href="#tracking">Track Repair</a>
+
+    <a id="loginNav" href="#login">Login</a>
+
+    <a id="registerNav" class="btn" href="#register">Register</a>
+
+    <button id="logout" hidden>Sign out</button>
+
+</nav>
+
+<main>
+
+    <!--PRIVATE_START-->
+
+    <div id="homePage" hidden>
+
+        <header class="hero">
+
+            <div class="eyebrow">SMARTPHONE REPAIR SERVICES</div>
+
+            <h1>Your phone.<br>Back in action.</h1>
+
+            <p>
+                Consult our repair assistant, get estimated repair
+                prices and book your repair online.
+            </p>
+
+            <a class="btn" href="#diagnosis">
+                Start Consultation
+            </a>
+
+        </header>
+
+        <section id="services">
+
+            <h2>Our Services</h2>
+
+            <div class="grid">
+
+                <article class="card">
+                    <h3>Screen Repair</h3>
+                    <p>Cracked screens and display problems.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Battery Replacement</h3>
+                    <p>Battery and charging problems.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Software Support</h3>
+                    <p>Software and performance issues.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Device Diagnostics</h3>
+                    <p>Professional inspection and consultation.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Spare Parts Catalogue</h3>
+                    <p>Estimated prices for 100 smartphone models.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Online Booking</h3>
+                    <p>Book repairs and track your device online.</p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!--PRIVATE_END-->
+
+    <section id="loginPage" class="card auth" hidden>
+
+        <div class="eyebrow">CUSTOMER ACCOUNT</div>
+
+        <h1>Welcome Back</h1>
+
+        <form id="login">
+
+            <label>
+                Email
+                <input name="email" type="email" required>
+            </label>
+
+            <label>
+                Password
+                <input name="password" type="password" required>
+            </label>
+
+            <button>Sign In</button>
+
+        </form>
+
+        <p>
+            New customer?
+            <a href="#register">Create an account</a>
+        </p>
+
+        <pre id="loginResult"></pre>
+
+    </section>
+
+    <section id="registerPage" class="card auth">
+
+        <div class="eyebrow">GET STARTED</div>
+
+        <h1>Create Account</h1>
+
+        <form id="register">
+
+            <label>
+                Full Name
+                <input name="name" required>
+            </label>
+
+            <label>
+                Contact Number
+                <input name="contact" required>
+            </label>
+
+            <label>
+                Email
+                <input name="email" type="email" required>
+            </label>
+
+            <label>
+                Password
+                <input name="password" type="password"
+                       minlength="8" required>
+            </label>
+
+            <button>Register</button>
+
+        </form>
+
+        <p>
+            Already registered?
+            <a href="#login">Sign in</a>
+        </p>
+
+        <pre id="registerResult"></pre>
+
+    </section>
+
+    <!--PRIVATE_START-->
+
+    <div id="dashboard" hidden>
+
+        <header class="hero">
+
+            <div class="eyebrow">CUSTOMER WORKSPACE</div>
+
+            <h1 id="welcome">Welcome</h1>
+
+            <p>Manage your smartphone repairs online.</p>
+
+        </header>
+
+        <section class="card" id="repair">
+
+            <h2>Device Information</h2>
+
+            <form id="phone">
+
+                <div class="grid">
+
+                    <label>
+                        Phone Brand
+                        <input name="brand"
+                               placeholder="e.g. Vivo"
+                               list="brands" required>
+
+                        <datalist id="brands">
+                            <option value="Samsung">
+                            <option value="Vivo">
+                            <option value="Oppo">
+                            <option value="Infinix">
+                            <option value="Tecno">
+                            <option value="Redmi">
+                            <option value="Apple">
+                            <option value="Realme">
+                            <option value="Xiaomi">
+                        </datalist>
+                    </label>
+
+                    <label>
+                        Phone Model
+                        <input name="model"
+                               placeholder="e.g. V60 Lite"
+                               required>
+                    </label>
+
+                </div>
+
+                <label>
+                    Describe Your Problem
+                    <textarea name="fault"
+                              placeholder="Describe the damage..."
+                              required></textarea>
+                </label>
+
+                <label>
+                    Upload Phone Photo (Optional JPEG)
+                    <input id="photo" type="file"
+                           accept="image/jpeg">
+                </label>
+
+                <img id="preview" alt="Phone preview" hidden>
+
+                <small>
+                    Photos are attached to bookings for technician
+                    review. Do not include private information.
+                </small>
+
+                <div class="actions">
+
+                    <button type="button" id="diagnose">
+                        Start Consultation
+                    </button>
+
+                    <button type="button" id="book"
+                            class="secondary">
+                        Book Repair
+                    </button>
+
+                </div>
+
+            </form>
+
+            <pre id="result"></pre>
+
+        </section>
+
+        <section class="card" id="assistant">
+
+            <div class="chat-header">
+
+                <h3>FixMyPhone Repair Assistant</h3>
+
+                <span class="online">
+                    ● Online — Instant Consultation
+                </span>
+
+            </div>
+
+            <div id="chatlog" class="chatlog"
+                 role="log" aria-live="polite"></div>
+
+            <div class="quick-questions">
+
+                <button data-question="How much will it cost?">
+                    Repair Cost
+                </button>
+
+                <button data-question="Show all spare parts prices">
+                    Spare Parts Prices
+                </button>
+
+                <button data-question="How long will the repair take?">
+                    Repair Time
+                </button>
+
+                <button data-question="Is there a warranty?">
+                    Warranty
+                </button>
+
+            </div>
+
+            <form id="chatForm" class="chatbar">
+
+                <input id="question"
+                       placeholder="Ask about your phone..."
+                       maxlength="1000"
+                       required>
+
+                <button id="send">Send</button>
+
+            </form>
+
+            <div class="actions">
+
+                <button id="clearChat" class="secondary">
+                    New Conversation
+                </button>
+
+            </div>
+
+            <p class="muted">
+                Rule-based consultation. Catalogue estimates are
+                illustrative, not verified market prices.
+                Final charges require technician confirmation.
+            </p>
+
+        </section>
+
+        <section class="card" id="tracking">
+
+            <h2>My Repairs</h2>
+
+            <button id="track">Refresh Orders</button>
+
+            <pre id="orders"></pre>
+
+            <h2>Messages from the shop</h2>
+
+            <p class="muted">
+                Confirmation, estimate and ready-to-collect messages
+                for your repairs.
+            </p>
+
+            <pre id="notes"></pre>
+
+        </section>
+
+    </div>
+
+    <!--PRIVATE_END-->
+
+</main>
+
+<footer>
+    FixMyPhone Studio | Smartphone Repair Services
+</footer>
+
+<script>
+
+    const $ = id => document.getElementById(id);
+
+    let user = "";
+
+    let previewUrl;
+
+    const authenticated = !!$("homePage");
+
+    const LABOUR = 600;
+
+    async function post(path, data) {
+
+        const response = await fetch(path, {
+
+            method: "POST",
+
+            body: new URLSearchParams(data)
+        });
+
+        return {
+
+            ok: response.ok,
+
+            text: await response.text()
+        };
+    }
+
+    function render() {
+
+        let page = location.hash.slice(1);
+
+        if (!authenticated) {
+
+            page = page === "login" ? "login" : "register";
+
+            $("loginPage").hidden = page !== "login";
+
+            $("registerPage").hidden = page !== "register";
+
+            return;
+        }
+
+        const pages = [
+            "home", "services", "diagnosis",
+            "tracking", "dashboard"
+        ];
+
+        if (!pages.includes(page)) {
+
+            page = "home";
+        }
+
+        document.querySelectorAll("[data-private]")
+            .forEach(element => element.hidden = false);
+
+        $("homePage").hidden =
+            !["home", "services"].includes(page);
+
+        $("dashboard").hidden =
+            !["diagnosis", "tracking", "dashboard"].includes(page);
+
+        $("loginPage").hidden = true;
+
+        $("registerPage").hidden = true;
+
+        $("loginNav").hidden = true;
+
+        $("registerNav").hidden = true;
+
+        $("logout").hidden = false;
+
+        $("welcome").textContent = "Welcome, " + user;
+
+        if (page === "tracking") {
+
+            loadOrders();
+
+            $("tracking").scrollIntoView();
+
+        } else if (page === "services") {
+
+            $("services").scrollIntoView();
+
+        } else {
+
+            window.scrollTo(0, 0);
+        }
+    }
+
+    window.addEventListener("hashchange", render);
+
+    render();
+
+    if (authenticated) {
+
+        fetch("/session").then(async response => {
+
+            if (!response.ok) {
+
+                location.replace("/?expired=1#login");
+
+                return;
+            }
+
+            user = await response.text();
+
+            render();
+        });
+    }
+
+    for (const id of ["register", "login"]) {
+
+        $(id).onsubmit = async event => {
+
+            event.preventDefault();
+
+            const button = event.target.querySelector("button");
+
+            button.disabled = true;
+
+            try {
+
+                const response = await post(
+                    "/" + id,
+                    new FormData(event.target)
+                );
+
+                $(id + "Result").textContent = response.text;
+
+                if (response.ok) {
+
+                    if (id === "login") {
+
+                        location.replace("/");
+
+                    } else {
+
+                        $("login").elements.email.value =
+                            event.target.elements.email.value;
+
+                        event.target.reset();
+
+                        location.hash = "login";
+
+                        $("loginResult").textContent =
+                            response.text;
+                    }
+                }
+
+            } catch (error) {
+
+                $(id + "Result").textContent =
+                    "Connection failed.";
+
+            } finally {
+
+                button.disabled = false;
+            }
+        };
+    }
+
+    $("logout").onclick = async () => {
+
+        try {
+
+            const response = await post("/logout", {});
+
+            if (response.ok) {
+
+                location.replace("/?signedout=1#login");
+
+            } else {
+
+                alert(response.text);
+            }
+
+        } catch (error) {
+
+            alert("Unable to sign out.");
+        }
+    };
+
+    async function loadOrders() {
+
+        try {
+
+            const response = await fetch("/orders");
+
+            $("orders").textContent = await response.text();
+
+        } catch (error) {
+
+            $("orders").textContent = "Connection failed.";
+        }
+
+        loadNotifications();
+    }
+
+    async function loadNotifications() {
+
+        try {
+
+            const response = await fetch("/notifications");
+
+            $("notes").textContent = await response.text();
+
+        } catch (error) {
+
+            $("notes").textContent = "Connection failed.";
+        }
+    }
+
+    if (authenticated) {
+
+        let context = null;
+
+        let topic = "";
+
+        let busy = false;
+
+        let safetyConcern = "";
+
+        function money(amount) {
+
+            return "PKR " + Number(amount).toLocaleString(
+                "en-PK",
+                { maximumFractionDigits: 2 }
+            );
+        }
+
+        function addMessage(message, customer = false) {
+
+            const bubble = document.createElement("div");
+
+            bubble.className = customer
+                ? "bubble customer"
+                : "bubble";
+
+            bubble.textContent = message;
+
+            $("chatlog").appendChild(bubble);
+
+            $("chatlog").scrollTop =
+                $("chatlog").scrollHeight;
+        }
+
+        function resetChat() {
+
+            context = null;
+
+            topic = "";
+
+            safetyConcern = "";
+
+            $("chatlog").replaceChildren();
+
+            addMessage(
+                "Hello! Welcome to FixMyPhone Studio.\n\n" +
+                "I can help you with repair options, spare parts " +
+                "prices, estimated labour charges and bookings.\n\n" +
+                "Enter your phone details above to get started."
+            );
+        }
+
+        resetChat();
+
+        function identifyTopic(question) {
+
+            const q = question.toLowerCase();
+
+            if (/swollen|smoke|burning|very hot|overheat/.test(q))
+                return "hazard";
+
+            if (/water|liquid|wet/.test(q))
+                return "water";
+
+            if (/charging port|charging jack|charging socket/.test(q))
+                return "charging";
+
+            if (/screen|display|touch|lcd|crack/.test(q))
+                return "screen";
+
+            if (/battery|charge|charging/.test(q))
+                return "battery";
+
+            if (/camera/.test(q))
+                return "camera";
+
+            if (/microphone|mic\b/.test(q))
+                return "microphone";
+
+            if (/speaker|sound|audio/.test(q))
+                return "audio";
+
+            if (/slow|freeze|software|restart|hang/.test(q))
+                return "software";
+
+            if (/back cover|frame|body|housing/.test(q))
+                return "body";
+
+            return "";
+        }
+
+        async function getContext() {
+
+            const data = new URLSearchParams(
+                new FormData($("phone"))
+            );
+
+            const key = data.toString();
+
+            if (context && context.key === key) {
+
+                return context;
+            }
+
+            const response = await post("/diagnose", data);
+
+            if (!response.ok) {
+
+                throw new Error(response.text);
+            }
+
+            context = {
+
+                key: key,
+
+                device:
+                    data.get("brand") + " " + data.get("model"),
+
+                fault: data.get("fault"),
+
+                report: response.text
+            };
+
+            topic = identifyTopic(context.fault);
+
+            safetyConcern =
+                ["hazard", "water"].includes(topic) ? topic : "";
+
+            return context;
+        }
+
+        function getPrices(device) {
+
+            const catalogue =
+                device.report.split("Repair catalogue:")[1] || "";
+
+            const prices = [];
+
+            for (const line of catalogue.split("\n")) {
+
+                const match = line.match(
+                    /^(.+?):\s*PKR\s*([\d,.]+)\s*(?:\((.*?)\))?/i
+                );
+
+                if (match) {
+
+                    const amount = Number(
+                        match[2].replace(/,/g, "")
+                    );
+
+                    if (Number.isFinite(amount) && amount >= 0) {
+
+                        prices.push({
+
+                            name: match[1].trim(),
+
+                            price: amount,
+
+                            source: match[3] || "shop catalogue"
+                        });
+                    }
+                }
+            }
+
+            return prices;
+        }
+
+        function showAllPrices(device) {
+
+            const prices = getPrices(device);
+
+            if (prices.length === 0) {
+
+                return "No matching spare parts prices are " +
+                    "available for your " + device.device +
+                    ". Please request a technician quotation.";
+            }
+
+            let message =
+                "Spare parts catalogue — " + device.device + "\n\n";
+
+            for (const part of prices) {
+
+                message += part.name + ": " +
+                    money(part.price) +
+                    " (" + part.source + ")\n";
+            }
+
+            message += "\nEstimated labour per repair: " +
+                money(LABOUR) +
+                "\n\nSample prices are not verified market rates. " +
+                "Final charges require technician confirmation.";
+
+            return message;
+        }
+
+        function calculatePrice(device) {
+
+            const prices = getPrices(device);
+
+            if (prices.length === 0) {
+
+                return "We do not currently have a matching " +
+                    "price for your " + device.device +
+                    ". Please request a quotation.";
+            }
+
+            const keywords = {
+
+                screen: /screen|display|lcd|touch|glass/i,
+
+                battery: /battery/i,
+
+                charging: /charging port|charging jack|charging socket/i,
+
+                camera: /camera/i,
+
+                audio: /speaker/i,
+
+                microphone: /microphone/i,
+
+                body: /back cover|frame|housing|body/i
+            };
+
+            const matcher = keywords[topic];
+
+            if (!matcher) {
+
+                return showAllPrices(device);
+            }
+
+            const part = prices.find(
+                item => matcher.test(item.name)
+            );
+
+            if (!part) {
+
+                return "A price for this specific repair is " +
+                    "not available. Please request a quotation.";
+            }
+
+            const total = part.price + LABOUR;
+
+            return "Estimated Repair Cost\n\n" +
+
+                "Device: " + device.device + "\n" +
+
+                "Service: " + part.name + "\n\n" +
+
+                "Spare part: " + money(part.price) + "\n" +
+
+                "Labour charges: " + money(LABOUR) + "\n" +
+
+                "────────────────────\n" +
+
+                "Estimated total: " + money(total) + "\n" +
+
+                "────────────────────\n\n" +
+
+                "Price source: " + part.source + "\n\n" +
+
+                "Final price depends on the exact model variant, " +
+                "part quality, availability and technician inspection.";
+        }
+
+        function generateReply(question, device) {
+
+            const q = question.toLowerCase();
+
+            const newTopic = identifyTopic(q);
+
+            if (newTopic) {
+
+                topic = newTopic;
+            }
+
+            if (["hazard", "water"].includes(newTopic)) {
+
+                safetyConcern = newTopic;
+            }
+
+            if (safetyConcern === "hazard") {
+
+                return "Stop using and charging your phone. " +
+                    "If it is smoking or extremely hot, move away " +
+                    "and seek professional assistance. " +
+                    "Do not open or press the battery.";
+            }
+
+            if (safetyConcern === "water") {
+
+                return "Avoid charging or turning on a wet phone. " +
+                    "A technician should inspect it for liquid damage.";
+            }
+
+            if (/all.*price|price list|catalogue|catalog|all spare parts/.test(q)) {
+
+                return showAllPrices(device);
+            }
+
+            if (/labour|labor/.test(q)
+                    && !/total|including/.test(q)) {
+
+                return "The default estimated labour charge is " +
+                    money(LABOUR) +
+                    ". Actual labour depends on the repair.";
+            }
+
+            if (/price|cost|how much|quote|pkr|rupee|charges|expensive/.test(q)) {
+
+                return calculatePrice(device);
+            }
+
+            if (/how long|time|hours|days/.test(q)) {
+
+                return "Repair duration depends on the damage, " +
+                    "parts availability and technician workload. " +
+                    "Our technician will confirm the estimated time.";
+            }
+
+            if (/warranty|guarantee/.test(q)) {
+
+                return "Warranty depends on the replacement part " +
+                    "and repair service. Please confirm the warranty " +
+                    "with our technician before booking.";
+            }
+
+            if (/original|genuine|copy|quality/.test(q)) {
+
+                return "Replacement parts may differ in quality. " +
+                    "Ask our technician about available options, " +
+                    "compatibility, price and warranty.";
+            }
+
+            if (/book|appointment/.test(q)) {
+
+                return "Click Book Repair above to submit your " +
+                    "repair request. You can track its status " +
+                    "from the Track Repair section.";
+            }
+
+            if (/photo|image|picture/.test(q)) {
+
+                return "You can attach a photo to your repair booking. " +
+                    "This assistant does not automatically analyze images. " +
+                    "Our technician can review the photo.";
+            }
+
+            if (/data|backup|files/.test(q)) {
+
+                return "Back up important files before submitting " +
+                    "your phone for repair, if the device is safe to use.";
+            }
+
+            if (/thank/.test(q)) {
+
+                return "You are welcome! You can ask another " +
+                    "question about your device.";
+            }
+
+            if (/^(hello|hi|hey)[!. ]*$/.test(q)) {
+
+                return "Hello! How can I help you with your " +
+                    device.device + "?";
+            }
+
+            let assessment;
+
+            switch (topic) {
+
+                case "screen":
+
+                    assessment =
+                        "Your " + device.device +
+                        " may require a screen or display assembly " +
+                        "replacement.\n\n" +
+                        "Avoid pressing damaged glass. A technician " +
+                        "must confirm which component needs replacement.";
+
+                    break;
+
+                case "battery":
+
+                    assessment =
+                        "Battery or charging problems may involve " +
+                        "the battery, charging port, cable or charger. " +
+                        "A technician should test the components.";
+
+                    break;
+
+                case "charging":
+
+                    assessment =
+                        "Your phone may have a charging port problem. " +
+                        "A technician should inspect the charging " +
+                        "system before replacing any parts.";
+
+                    break;
+
+                case "camera":
+
+                    assessment =
+                        "Camera problems may be caused by software, " +
+                        "lens damage or a faulty camera module.";
+
+                    break;
+
+                case "audio":
+
+                    assessment =
+                        "Audio problems may involve the speaker, " +
+                        "microphone or software settings.";
+
+                    break;
+
+                case "microphone":
+
+                    assessment =
+                        "Microphone issues may involve software " +
+                        "permissions or a faulty microphone. " +
+                        "Professional inspection is recommended.";
+
+                    break;
+
+                case "software":
+
+                    return "Slow performance or freezing may be " +
+                        "related to applications, storage or system " +
+                        "software. A technician can provide a quote.";
+
+                case "body":
+
+                    assessment =
+                        "A damaged back cover or frame may require " +
+                        "replacement. Other components should also " +
+                        "be inspected.";
+
+                    break;
+
+                default:
+
+                    return "I can help with common phone faults, " +
+                        "spare parts prices, repair costs and bookings. " +
+                        "Please describe your question more specifically.";
+            }
+
+            if (!newTopic &&
+                !/repair|fix|replace|problem|damage|safe|use|cause|why|what|possible|can i/.test(q)) {
+
+                return "Please ask a specific repair question, " +
+                    "such as the estimated cost, replacement part, " +
+                    "repair time or warranty.";
+            }
+
+            return assessment + "\n\n" + calculatePrice(device);
+        }
+
+        async function consult(question) {
+
+            if (busy || !$("phone").reportValidity()) {
+
+                return;
+            }
+
+            busy = true;
+
+            $("send").disabled = true;
+
+            $("diagnose").disabled = true;
+
+            addMessage(question, true);
+
+            try {
+
+                const device = await getContext();
+
+                const reply = generateReply(question, device);
+
+                addMessage(reply);
+
+            } catch (error) {
+
+                addMessage(
+                    "Consultation unavailable: " + error.message
+                );
+
+            } finally {
+
+                busy = false;
+
+                $("send").disabled = false;
+
+                $("diagnose").disabled = false;
+            }
+        }
+
+        $("chatForm").onsubmit = event => {
+
+            event.preventDefault();
+
+            const question = $("question").value.trim();
+
+            if (!question || busy ||
+                !$("phone").reportValidity()) {
+
+                return;
+            }
+
+            $("question").value = "";
+
+            consult(question);
+        };
+
+        document.querySelectorAll("[data-question]")
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    consult(button.dataset.question);
+                };
+            });
+
+        $("diagnose").onclick = () => {
+
+            if (!$("phone").reportValidity()) {
+
+                return;
+            }
+
+            $("assistant").scrollIntoView({
+
+                behavior: "smooth"
+            });
+
+            consult("What repair might my phone need?");
+        };
+
+        $("clearChat").onclick = () => {
+
+            if (!busy) {
+
+                resetChat();
+            }
+        };
+
+        $("photo").onchange = () => {
+
+            if (previewUrl) {
+
+                URL.revokeObjectURL(previewUrl);
+            }
+
+            const file = $("photo").files[0];
+
+            $("preview").hidden = !file;
+
+            if (file) {
+
+                previewUrl = URL.createObjectURL(file);
+
+                $("preview").src = previewUrl;
+            }
+        };
+
+        $("book").onclick = async () => {
+
+            if (!$("phone").reportValidity()) {
+
+                return;
+            }
+
+            $("book").disabled = true;
+
+            try {
+
+                const data = new URLSearchParams(
+                    new FormData($("phone"))
+                );
+
+                const file = $("photo").files[0];
+
+                if (file) {
+
+                    if (file.size > 4000000 ||
+                        file.type !== "image/jpeg") {
+
+                        throw new Error(
+                            "Choose a JPEG photo under 4 MB."
+                        );
+                    }
+
+                    const base64 = await new Promise(
+                        (resolve, reject) => {
+
+                            const reader = new FileReader();
+
+                            reader.onload = () =>
+                                resolve(reader.result.split(",")[1]);
+
+                            reader.onerror = reject;
+
+                            reader.readAsDataURL(file);
+                        }
+                    );
+
+                    data.set("photo", base64);
+                }
+
+                const response = await post("/book", data);
+
+                $("result").textContent = response.text;
+
+                if (response.ok) {
+
+                    loadOrders();
+                }
+
+            } catch (error) {
+
+                $("result").textContent = error.message;
+
+            } finally {
+
+                $("book").disabled = false;
+            }
+        };
+
+        $("track").onclick = loadOrders;
+    }
+
+</script>
+
+</body>
+</html>
